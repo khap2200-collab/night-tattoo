@@ -103,9 +103,6 @@ nav{position:sticky;top:0;z-index:20;height:0}
 .where>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:40% 100%}
 .where::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(transparent,#0b1b24d9)}
 .where h2{font-size:clamp(60px,12.5vw,200px);line-height:.86;font-weight:800;color:#fff;overflow-wrap:anywhere}.where p{font-size:20px;max-width:30em;margin-top:20px}
-.rides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px var(--g) 0}
-.rides a{display:block;text-decoration:none}.rides img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-.rides b{display:block;margin-top:14px;font-size:22px;letter-spacing:-.02em}.rides span{color:var(--mut)}
 
 /* booking */
 .end{display:grid;grid-template-columns:1fr 1fr;gap:50px 7vw;padding:clamp(80px,9vw,150px) var(--g)}
@@ -142,7 +139,6 @@ dialog li button{display:flex;align-items:center;gap:14px;width:100%;min-height:
 .bike .t{width:auto}.bike .t p{min-height:3em}.bike .p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;text-align:left;margin-top:14px}.bike .p span{margin:0}.pick{width:100%;margin-top:14px}
 .bikes header{padding-bottom:20px;gap:18px}.tabs{width:calc(100% + var(--g)*2)}.arr{display:none}.thumbs button{width:calc((100vw - var(--g)*2 - 38px)/5);height:62px;padding:4px}
 .price .big{font-size:29vw}.price .big small{font-size:23px}.price,.about,.end{grid-template-columns:1fr}.about img{max-height:118vw}.about div{padding:44px var(--g) 64px}
-.rides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:18px}.rides a{flex:none;width:76vw;scroll-snap-align:center}
 .where{min-height:120vw}.chosen button{height:62px}.bot{display:flex}footer{padding-bottom:110px}
 }
 @media(max-width:360px){.dates{grid-template-columns:1fr 1.05fr}.f{padding-inline:10px}.f input{font-size:16px}.step button{width:42px}.nav .go{padding:0 14px}.btn{padding:0 16px}}
@@ -182,7 +178,6 @@ dialog li button{display:flex;align-items:center;gap:14px;width:100%;min-height:
 <blockquote>“Clean bike, new tyres, ready in ten minutes.”</blockquote><blockquote>“They showed us how it works before we left.”</blockquote><p class="note">Sample reviews. Your own Google reviews go here.</p></div></section>
 
 <section class="where" id="find"><img src="img/coast.webp" alt="Green tropical coast with fishing boats seen from above" loading="lazy"><div><h2 data-p>Lamai</h2><p><span data-n>Your shop</span>, open every day XX to XX.</p><a class="map" data-map target="_blank" rel="noopener" href="#">Open in Google Maps</a></div></section>
-<div class="rides" id="rides"></div>
 
 <section class="end" id="book"><div><h2>Ready to ride?</h2><p>Choose a bike and your days. The message writes itself, and you send it on WhatsApp.</p></div>
 <div><div class="chosen" id="chosen"></div>
@@ -191,12 +186,12 @@ dialog li button{display:flex;align-items:center;gap:14px;width:100%;min-height:
 <a class="btn" data-wa target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-3.100-.9-5.200-3.600-5.900-4.700-.7-1-1.100-2.300-.6-3.300.4-.9.9-1.100 1.200-1.100h.8c.3 0 .5 0 .8.6l.9 2.100c.1.2 0 .4-.1.600l-.6.800c-.2.200-.2.400 0 .7.500.8 1.700 2.100 3.300 2.700.3.100.500.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l2 1c.3.100.500.200.500.300.100.100.100.500-.9.600Z"/></svg>Send on WhatsApp</a>
 <p class="hint">Bring your motorcycle licence and international permit.</p></div></section>
 </main>
-<footer><p>Example website. Photos, prices and reviews are samples.</p><details><summary>Photo credits</summary><p>Honda Click 125, Click 160, PCX 160 and Yamaha Grand Filano, NMAX: photos by Chanokchon, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cut out from their background; the cut-outs carry the same licence. Lamai Beach, Hin Ta and Lamai Viewpoint: photos by Christophe95, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized. Other photos: Pexels.</p></details></footer>
+<footer><p>Example website. Photos, prices and reviews are samples.</p><details><summary>Photo credits</summary><p>Honda Click 125, Click 160, PCX 160 and Yamaha Grand Filano, NMAX: photos by Chanokchon, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cut out from their background; the cut-outs carry the same licence. Other photos: Pexels.</p></details></footer>
 <div class="bot" id="bot"><p><b data-pick></b><span data-days>3 days</span></p><a class="btn" data-wa target="_blank" rel="noopener" href="#">WhatsApp</a></div>
-<dialog id="sd" aria-label="Search"><form method="dialog"><input id="q" type="search" placeholder="Search bikes and places" aria-label="Search" autocomplete="off"><button>Close</button></form><ul id="res"></ul></dialog>
+<dialog id="sd" aria-label="Search"><form method="dialog"><input id="q" type="search" placeholder="Search bikes and prices" aria-label="Search" autocomplete="off"><button>Close</button></form><ul id="res"></ul></dialog>
 
 <script>
-/* Skift her for en rigtig butik: cykler, ture, telefon */
+/* Skift her for en rigtig butik: cykler, telefon */
 const PHONE='';
 const BIKES=[
 {id:'pcx',mk:'Honda',nm:'PCX',cc:'160 cc',c:'#a9bfd8',k:'Comfort',t:'Big soft seat for two. Made for a full day around the island.'},
@@ -204,7 +199,6 @@ const BIKES=[
 {id:'nmax',mk:'Yamaha',nm:'NMAX',cc:'155 cc',c:'#f07f4f',k:'Comfort',t:'Steady and strong, with a windscreen for longer rides.'},
 {id:'filano',mk:'Yamaha',nm:'Filano',cc:'125 cc',c:'#efb8a4',k:'Easy',t:'Low seat and easy to handle. Good for a first scooter.'},
 {id:'click125',mk:'Honda',nm:'Click',cc:'125 cc',c:'#c3cfcf',k:'Easy',t:'The classic island scooter. Simple, light and cheap on fuel.'}];
-const RIDES=[['beach','Lamai Beach','Sand, palms and an early swim','Lamai Beach, Koh Samui'],['bay','Hin Ta and Hin Yai','The famous rocks at the end of the bay','Hin Ta Hin Yai, Koh Samui'],['view','Lamai Viewpoint','A drink above the jungle','Lamai Viewpoint, Koh Samui']];
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),qs=new URLSearchParams(location.search);
 let name='',place='',days=3,pick='pcx',cat='All',from='',own=false;
 const full=b=>`${b.mk} ${b.nm} ${b.cc.split(' ')[0]}`,B=id=>BIKES.find(b=>b.id===id),maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
@@ -212,7 +206,6 @@ $('#track').innerHTML=BIKES.map(b=>`<article class="bike" id="b-${b.id}" style="
 $('#thumbs').innerHTML=BIKES.map(b=>`<button data-to="${b.id}" style="--c:${b.c}" aria-label="Show ${full(b)}"><img src="img/${b.id}.webp" alt=""></button>`).join('');
 $('#chosen').innerHTML=BIKES.map(b=>`<button data-pk="${b.id}" style="--c:${b.c}" aria-label="${full(b)}"><img src="img/${b.id}.webp" alt="" loading="lazy"></button>`).join('');
 $('#tabs').innerHTML=[['All','All bikes'],['Easy','Light and easy'],['Comfort','Comfort for two']].map(([k,t])=>`<button data-cat="${k}">${t}</button>`).join('');
-$('#rides').innerHTML=RIDES.map(r=>`<a href="${maps(r[3])}" target="_blank" rel="noopener"><img src="img/${r[0]}.webp" alt="" loading="lazy"><b>${r[1]}</b><span>${r[2]}</span></a>`).join('');
 
 /* navnet fylder himlen ud, uanset hvor langt det er */
 function fit(){const h=$('#h1'),n=name.length,m=innerWidth<821,H=m?innerWidth*.36:$('.hero').clientHeight*.43;h.style.fontStretch=(n<=10?m?92:112:n<=16?92:n<=24?82:74)+'%';
@@ -225,7 +218,7 @@ function draw(){
  $$('[data-pk]').forEach(e=>{const on=e.dataset.pk===pick;e.setAttribute('aria-pressed',on)});
  $$('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
  const t=text();$('#msg').textContent=t;$$('[data-wa]').forEach(a=>a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t));
- $('[data-map]').href=maps(name+' '+place+(/lamai/i.test(place)&&!/samui/i.test(place)?' Koh Samui':''));$('#rides').hidden=!/lamai|samui/i.test(place);document.title=name+' · Scooter rental in '+place}
+ $('[data-map]').href=maps(name+' '+place+(/lamai/i.test(place)&&!/samui/i.test(place)?' Koh Samui':''));document.title=name+' · Scooter rental in '+place}
 const named=()=>{name=$('#nm').value.trim()||'Your shop';place=$('#pl').value.trim()||'Lamai';draw();fit()};
 const T=$('#track'),shown=()=>[...T.children].filter(e=>!e.hidden);
 const now=()=>{const c=T.getBoundingClientRect(),x=c.left+c.width/2;return shown().reduce((a,e)=>{const r=e.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);return d<a[0]?[d,e]:a},[1e9,null])[1]};
