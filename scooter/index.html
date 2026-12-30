@@ -151,13 +151,13 @@ dialog li button{display:flex;align-items:center;gap:14px;width:100%;min-height:
 <label><span>Shop</span><input id="nm" maxlength="34" autocomplete="off" placeholder="Your shop name" aria-label="Your shop name"></label>
 <label><span>Place</span><input id="pl" maxlength="24" autocomplete="off" placeholder="Your place" aria-label="Your place"></label></div>
 
-<nav id="nav" aria-label="Main"><div class="nav"><b data-t="nav">Scooter rental</b><a href="#bikes">Bikes</a><a href="#prices">Prices</a><a href="#about">About us</a><a href="#find">Find us</a>
+<nav id="nav" aria-label="Main"><div class="nav"><b data-t="nav">Your shop name</b><a href="#bikes">Bikes</a><a href="#prices">Prices</a><a href="#about">About us</a><a href="#find">Find us</a>
 <button id="so" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button><a class="go" href="#book">Book</a></div></nav>
 
 <main>
 <section class="hero" id="top">
 <picture><source media="(max-width:820px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="A rider with her helmet beside a big scooter by the sea at sunset" fetchpriority="high"></picture>
-<h1 id="h1"><span data-t="h1">Your next ride</span></h1>
+<h1 id="h1"><span data-t="h1">Your shop name</span></h1>
 <picture class="cut" aria-hidden="true"><source media="(max-width:820px)" srcset="img/hero-m-cut.webp"><img src="img/hero-cut.webp" alt=""></picture>
 <div class="shade"></div>
 <div class="book"><p><span data-t="top">Scooters for rent.</span> Pick your days, then your bike.</p>
@@ -209,12 +209,12 @@ $('#chosen').innerHTML=BIKES.map(b=>`<button data-pk="${b.id}" style="--c:${b.c}
 $('#tabs').innerHTML=[['All','All bikes'],['Easy','Light and easy'],['Comfort','Comfort for two']].map(([k,t])=>`<button data-cat="${k}">${t}</button>`).join('');
 
 /* navnet fylder himlen ud, uanset hvor langt det er */
-function fit(){const h=$('#h1'),T=name||'Your next ride',n=T.length,m=innerWidth<821,H=m?innerWidth*.36:$('.hero').clientHeight*.43;h.style.fontStretch=(n<=10?m?92:112:n<=16?92:n<=24?82:74)+'%';
+function fit(){const h=$('#h1'),T=name||'Your shop name',n=T.length,m=innerWidth<821,H=m?innerWidth*.36:$('.hero').clientHeight*.43;h.style.fontStretch=(n<=10?m?92:112:n<=16?92:n<=24?82:74)+'%';
  h.style.letterSpacing=n>16?'-.025em':'';let lo=24,hi=m?170:420;const s=h.firstElementChild;s.style.display='inline-block';while(hi-lo>1){const x=(lo+hi)/2;h.style.fontSize=x+'px';const w=h.scrollWidth<=h.clientWidth+1&&s.getBoundingClientRect().width<=h.clientWidth+1;const lines=Math.round(h.clientHeight/(x*.85)),words=T.split(' ').length;w&&h.clientHeight<=H&&lines<=Math.min(words,m?2:3)?lo=x:hi=x}h.style.fontSize=lo+'px'}
 function text(){const d=from?new Date(from+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'';return `Hi${name?' '+name:''}! I'd like to rent a ${full(B(pick))} for ${days} day${days>1?'s':''}${d?' from '+d:''}. Is it free?`}
 function draw(){
  /* uden navn og sted er siden neutral og kan sendes til alle */
- const at=place?' in '+place:'',W={nav:name||'Scooter rental',h1:name||'Your next ride',top:`Scooters for rent${at}.`,om:(name?name+' rents':'We rent')+` out scooters${at}.`,sted:place||'Find us',tid:(name?name+', open':'Open')+' every day XX to XX.'+(name||place?'':' Your address and map go here.')};
+ const at=place?' in '+place:'',W={nav:name||'Your shop name',h1:name||'Your shop name',top:`Scooters for rent${at}.`,om:(name?name+' rents':'We rent')+` out scooters${at}.`,sted:place||'Find us',tid:(name?name+', open':'Open')+' every day XX to XX.'+(name||place?'':' Your address and map go here.')};
  $$('[data-t]').forEach(e=>e.textContent=W[e.dataset.t]);
  $$('[data-days]').forEach(e=>e.textContent=days+(days>1?' days':' day'));$$('[data-from]').forEach(e=>e.value=from);
  $$('[data-pick]').forEach(e=>e.textContent=full(B(pick)));
